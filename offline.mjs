@@ -1,0 +1,12 @@
+import {readFileSync,writeFileSync,readdirSync} from 'node:fs'
+const read=file=>readFileSync('dist/'+file,'utf8')
+const uri=(file,type)=>'data:'+type+';base64,'+readFileSync('dist/'+file).toString('base64')
+const pdf=Object.fromEntries(['RU','EN'].map(code=>[code,uri('Pavlov-'+code+'.pdf','application/pdf')]))
+const screens=Object.fromEntries(readdirSync('dist/screens').filter(f=>f.endsWith('.png')).map(f=>[f.slice(0,-4),uri('screens/'+f,'image/png')]))
+const certificates=Object.fromEntries(readdirSync('dist/certificates').map(f=>[f,uri('certificates/'+f,f.endsWith('.jpg')?'image/jpeg':'image/png')]))
+const html=read('index.html')
+.replace('<script type="module"','<script>window.certificates='+JSON.stringify(certificates)+';window.screens='+JSON.stringify(screens)+';window.resumeFiles='+JSON.stringify(pdf)+'</script><script type="module"')
+.replace(/<script type="module" crossorigin src="([^"]+)"><\/script>/,(_,path)=>'<script type="module">'+read(path).replaceAll('</script','<\\/script')+'</script>')
+.replace(/<link rel="stylesheet" crossorigin href="([^"]+)">/,(_,path)=>'<style>'+read(path).replace(/\.\.\/([\w-]+\.woff2)/g,(_,name)=>uri(name,'font/woff2'))+'</style>')
+.replaceAll('./sp.svg',uri('sp.svg','image/svg+xml')).replaceAll('./knot.webp',uri('knot.webp','image/webp'))
+writeFileSync('Semyon-Pavlov.html',html)
