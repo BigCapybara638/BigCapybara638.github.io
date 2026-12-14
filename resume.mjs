@@ -4,9 +4,9 @@ import {readFileSync} from 'node:fs'
 const browser=await chromium.launch()
 const page=await browser.newPage()
 const font=(lang)=>readFileSync('public/manrope-'+lang+'-wght-normal.woff2').toString('base64')
-for(const en of [false,true]){
-const {name,t,jobs,projects}=content(en)
-const code=en?'EN':'RU'
+// The two Russian PDFs are exports from hh.ru and must survive regeneration.
+const {name,t,jobs,projects}=content(true)
+const code='EN'
 await page.setContent(`<!doctype html><html lang="${code.toLowerCase()}"><title>${name} — Software Engineer</title><style>
 @font-face{font-family:M;src:url(data:font/woff2;base64,${font('latin')});font-weight:200 800}
 @font-face{font-family:M;src:url(data:font/woff2;base64,${font('cyrillic')});font-weight:200 800;unicode-range:U+0400-045F}
@@ -27,5 +27,4 @@ ${projects.slice(2,5).map(p=>`<h3>${p.repo?'<a href="'+github+'/'+p.repo+'">'+p.
 await page.evaluate(()=>document.fonts.ready)
 const pdf=await page.pdf({path:'public/Pavlov-'+code+'.pdf',preferCSSPageSize:true,printBackground:true})
 console.log(code,pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length)
-}
 await browser.close()

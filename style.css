@@ -26,6 +26,11 @@ h1{font-size:clamp(50px,6.1vw,86px);font-weight:750;line-height:1.13;word-spacin
 p{color:#acacba;line-height:1.65}
 .intro p{font-size:clamp(16px,1.35vw,19px);max-width:535px;margin:23px 0 32px;letter-spacing:-.01em}
 .buttons{gap:14px;flex-wrap:wrap}
+.resume-options{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:18px}
+.resume-options span{font-size:14px;color:#c3bfce;margin-right:4px}
+.resume-options .btn{height:41px;padding:0 13px;font-size:14px;gap:7px}
+@media(max-width:850px){.resume-options span{width:100%}}
+@media(max-width:360px){.resume-options .btn{padding:0 8px;font-size:13px}}
 .primary{color:#110d1f;background:#bca9ff;border-color:#cdbfff}
 .primary:hover{color:#110d1f;background:#d3c5ff}
 .visual{position:absolute;right:0;width:43%;aspect-ratio:1;display:grid;place-items:center;z-index:-1;perspective:900px}

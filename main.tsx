@@ -37,7 +37,15 @@ function App(){
  <div className="intro">
  <h1>{name}</h1><h2>Software Engineer</h2>
  <p>{t('Разрабатываю приложения и серверные системы на Kotlin, Java, Python и Go. Среди моих проектов — аналитика маркетплейсов, бот для закупок на n8n и VPN-клиент.','I build apps and backend systems with Kotlin, Java, Python and Go. My projects include marketplace analytics, an n8n purchasing bot and a VPN client.')}</p>
- <div className="buttons"><a className="btn primary" href="#projects">{t("Смотреть проекты","Explore projects")}<ArrowDown size={17}/></a><a className="btn" href={(window as Window & {resumeFiles?:Record<string,string>}).resumeFiles?.[en?'EN':'RU'] ?? './Pavlov-'+(en?'EN':'RU')+'.pdf'} download={'Pavlov-'+(en?'EN':'RU')+'.pdf'}><Download size={18}/>{t('Скачать резюме','Download CV')}</a></div>
+ <div className="buttons">
+ <a className="btn primary" href="#projects">{t("Смотреть проекты","Explore projects")}<ArrowDown size={17}/></a>
+ {en && <ResumeLink code="EN" label="Download CV"/>}
+ </div>
+ {!en && <div className="resume-options" role="group" aria-label="Резюме с hh.ru">
+ <span>Резюме hh.ru</span>
+ <ResumeLink code="RU-Android" label="Android"/>
+ <ResumeLink code="RU" label="Java / Backend"/>
+ </div>}
  </div>
  <div className="visual" aria-hidden onPointerMove={e=>{const el=e.currentTarget,b=el.getBoundingClientRect();el.style.setProperty('--x',((e.clientX-b.left)/b.width-.5)*16+'deg');el.style.setProperty('--y',(.5-(e.clientY-b.top)/b.height)*16+'deg')}} onPointerLeave={e=>{e.currentTarget.removeAttribute('style')}}><i/><i/><i/><i/><img alt="" src="./knot.webp"/></div>
  </section>
@@ -51,5 +59,10 @@ function App(){
  </main>
  <dialog ref={dialog} onClose={e=>{if(e.target===e.currentTarget){if(readCase())history.replaceState(null,"","#projects");open("")}}} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}} aria-labelledby="caseTitle">{current&&<div className="case"><button className="close" aria-label={t('Закрыть','Close')} onClick={()=>dialog.current?.close()}><X/></button><small>{current.role}</small><h2 id="caseTitle">{current.title}</h2><p className="purpose">{current.summary}</p><Gallery key={current.id} item={current} t={t}/>{location.protocol!=="file:"&&<button className="btn share" onClick={async()=>{try{await navigator.clipboard.writeText(location.href);copy(true);setTimeout(()=>copy(false),1800)}catch{window.prompt("URL",location.href)}}}>{copied?<Check size={16}/>:<Copy size={16}/>}{copied?t("Скопировано","Copied"):t("Скопировать ссылку","Copy link")}</button>} {current.repo&&<a className="btn" href={github+'/'+current.repo}><Git/>GitHub<ArrowUpRight/></a>}</div>}</dialog>
  </>
+}
+function ResumeLink({code,label}:{code:'EN'|'RU'|'RU-Android',label:string}){
+ const pdf = 'Pavlov-'+code+'.pdf'
+ const files = (window as Window & {resumeFiles?:Record<string,string>}).resumeFiles
+ return <a className="btn" href={files?.[code] ?? './'+pdf} download={pdf}><Download size={17}/>{label}</a>
 }
 createRoot(document.getElementById('root')!).render(<App/>)

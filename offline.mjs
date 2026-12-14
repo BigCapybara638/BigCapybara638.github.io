@@ -1,7 +1,7 @@
 import {readFileSync,writeFileSync,readdirSync} from 'node:fs'
 const read=file=>readFileSync('dist/'+file,'utf8')
 const uri=(file,type)=>'data:'+type+';base64,'+readFileSync('dist/'+file).toString('base64')
-const pdf=Object.fromEntries(['RU','EN'].map(code=>[code,uri('Pavlov-'+code+'.pdf','application/pdf')]))
+const pdf=Object.fromEntries(['RU','RU-Android','EN'].map(code=>[code,uri('Pavlov-'+code+'.pdf','application/pdf')]))
 const screens=Object.fromEntries(readdirSync('dist/screens').filter(f=>f.endsWith('.png')).map(f=>[f.slice(0,-4),uri('screens/'+f,'image/png')]))
 const certificates=Object.fromEntries(readdirSync('dist/certificates').map(f=>[f,uri('certificates/'+f,f.endsWith('.jpg')?'image/jpeg':'image/png')]))
 const html=read('index.html')

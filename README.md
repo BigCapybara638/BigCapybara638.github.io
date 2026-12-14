@@ -1,6 +1,6 @@
 # Семён Павлов · портфолио
 
-[Открыть сайт](https://bigcapybara638.github.io/) · [Проекты](https://bigcapybara638.github.io/#projects) · [Резюме на русском](https://bigcapybara638.github.io/Pavlov-RU.pdf) · [English CV](https://bigcapybara638.github.io/Pavlov-EN.pdf)
+[Открыть сайт](https://bigcapybara638.github.io/) · [Проекты](https://bigcapybara638.github.io/#projects) · [Android](https://bigcapybara638.github.io/Pavlov-RU-Android.pdf) · [Java / Backend](https://bigcapybara638.github.io/Pavlov-RU.pdf) · [English CV](https://bigcapybara638.github.io/Pavlov-EN.pdf)
 
 Портфолио на React, TypeScript и Vite. В карточках проектов есть скриншоты, разборы решений и ссылки на исходники. Можно переключаться между русским и английским.
 
@@ -26,7 +26,7 @@ npm test
 ## Обновление
 
 - [data.ts](data.ts) и [cases.ts](cases.ts) — тексты и проекты.
-- [public](public) — скриншоты, сертификаты, локальные шрифты и PDF. Команда `npm run resume` пересоздаёт оба PDF через Chromium.
+- [public](public) — скриншоты, сертификаты, локальные шрифты и PDF. Команда `npm run resume` пересоздаёт только английский PDF через Chromium. Обе русские версии обновляются вручную из экспортов hh.ru.
 - [Сборка](offline.mjs) дополнительно создаёт локальную копию `Semyon-Pavlov.html` с вложенными ресурсами.
 
 После отправки изменений в `main` [GitHub Actions](.github/workflows/pages.yml) собирает сайт и публикует содержимое `dist` на GitHub Pages.

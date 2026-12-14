@@ -3,6 +3,7 @@ import {preview} from 'vite'
 import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
 const server=await preview({preview:{host:'127.0.0.1',port:4180}})
 const b=await chromium.launch()
 try{
@@ -52,9 +53,14 @@ for(const url of [server.resolvedUrls.local[0],pathToFileURL(resolve('Semyon-Pav
  }
  await p.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())))
  assert.equal(await p.locator('#source .file').count(),7)
- const [download]=await Promise.all([p.waitForEvent('download'),p.click('.intro a[download]')])
- assert.equal(download.suggestedFilename(),'Pavlov-'+code+'.pdf')
- assert.equal(await download.failure(),null)
+ const filenames=code==='RU'?['Pavlov-RU-Android.pdf','Pavlov-RU.pdf']:['Pavlov-EN.pdf']
+ assert.equal(await p.locator('.intro a[download]').count(),filenames.length)
+ for(const name of filenames){
+  const [download]=await Promise.all([p.waitForEvent('download'),p.click('.intro a[download="'+name+'"]')])
+  assert.equal(download.suggestedFilename(),name)
+  assert.equal(await download.failure(),null)
+  assert(readFileSync(await download.path()).equals(readFileSync('public/'+name)),name)
+ }
  assert.equal(await p.locator('.credential').count(),3)
  await p.click('.moreCerts')
  assert.equal(await p.locator('.credential').count(),7)
