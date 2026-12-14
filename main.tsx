@@ -28,14 +28,13 @@ function App(){
  function card(p:Case){return <div className={'tile '+p.id+'Tile'} key={p.id}><button className="card" onClick={()=>{location.hash="case/"+p.id}}><Cover item={p} t={t}/><div className="caption"><ArrowUpRight/><h3>{p.title}</h3><p>{p.summary}</p><small><b>{p.metric}</b> {p.unit}</small></div></button>{p.repo&&<a target="_blank" rel="noreferrer" className="repo" href={github+'/'+p.repo} aria-label={p.title+' GitHub'}><Git/>GitHub <ArrowUpRight size={14}/></a>}</div>}
  return <>
  <header id="top"><div className="wrap bar">
- <a href="#top" aria-label={name} onClick={()=>toggle(false)}><img width="49" src="./sp.svg" alt="SP"/></a>
  <nav className={menu?'visible':''}>{nav.map(([id,text])=><a key={id} href={'#'+id} onClick={()=>toggle(false)}>{text}</a>)}</nav>
  <div className="actions"><button aria-label={en?'Русский':'English'} className="lang" onClick={()=>lang(!en)}><Globe size={16}/>{en?'EN':'RU'}</button>
  <a className="btn" href="#contact" onClick={()=>toggle(false)}>{t('Связаться','Contact')}<ArrowUpRight size={17}/></a>
  <button className="burger" aria-expanded={menu} aria-label={t('Меню','Menu')} onClick={()=>toggle(!menu)}>{menu?<X/>:<Menu/>}</button></div></div></header>
  <main className="wrap">
  <section className="hero">
- <div className="intro"><div className="status"><i/>{t('Открыт к предложениям','Open to opportunities')}</div>
+ <div className="intro">
  <h1>{name}</h1><h2>Software Engineer</h2>
  <p>{t('Разрабатываю приложения и серверные системы на Kotlin, Java, Python и Go. Среди моих проектов — аналитика маркетплейсов, бот для закупок на n8n и VPN-клиент.','I build apps and backend systems with Kotlin, Java, Python and Go. My projects include marketplace analytics, an n8n purchasing bot and a VPN client.')}</p>
  <div className="buttons"><a className="btn primary" href="#projects">{t("Смотреть проекты","Explore projects")}<ArrowDown size={17}/></a><a className="btn" href={(window as Window & {resumeFiles?:Record<string,string>}).resumeFiles?.[en?'EN':'RU'] ?? './Pavlov-'+(en?'EN':'RU')+'.pdf'} download={'Pavlov-'+(en?'EN':'RU')+'.pdf'}><Download size={18}/>{t('Скачать резюме','Download CV')}</a></div>

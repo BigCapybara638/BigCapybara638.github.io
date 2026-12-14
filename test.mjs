@@ -16,6 +16,8 @@ for(const url of [server.resolvedUrls.local[0],pathToFileURL(resolve('Semyon-Pav
  await p.waitForSelector('h1')
  await p.evaluate(()=>document.fonts.ready)
  for(const code of ['RU','EN']){
+ assert.equal(await p.locator('header img, .intro .status').count(),0)
+ assert.doesNotMatch(await p.locator('.intro').innerText(),/Открыт к предложениям|Open to opportunities/)
  for(const width of [1440,1024,768,390,320]){
  await p.setViewportSize({width,height:820})
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow '+width)

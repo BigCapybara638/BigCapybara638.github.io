@@ -15,4 +15,4 @@
 .certificateView img{display:block;width:100%;max-height:62dvh;object-fit:contain;margin:20px auto}
 @media(max-width:960px){#certList{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){#certList{grid-template-columns:1fr;gap:12px}.credential{display:grid;grid-template-columns:29% 1fr;gap:6px 14px;padding:14px;align-items:center}.paper{grid-row:1/4;align-self:center;border-radius:6px;padding:6px;margin:0}.paper svg{display:none}.paper img{width:100%}.course{font-size:15px;margin:0}.credential small{margin:0}.issuer{font-size:12px}.certificateView>div{padding:16px}.certificateView .btn{width:100%}#certificates h2{font-size:25px}#certificates .moreCerts{font-size:13px;height:38px;padding:0 10px}}
-@media(min-width:761px) and (max-width:890px){nav{left:40%;gap:14px}.actions{gap:14px}}
+@media(min-width:761px) and (max-width:890px){nav{gap:14px}.actions{gap:14px}}
