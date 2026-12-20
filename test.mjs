@@ -63,13 +63,19 @@ for(const url of [server.resolvedUrls.local[0],pathToFileURL(resolve('Semyon-Pav
  }
  assert.equal(await p.locator('.credential').count(),3)
  await p.click('.moreCerts')
- assert.equal(await p.locator('.credential').count(),7)
+ assert.equal(await p.locator('.credential').count(),8)
+ assert.match(await p.locator('.credential').first().innerText(),/PROD/)
  for(const cert of await p.locator('.credential').all()){
   await cert.click()
   await p.locator('.certificateView img').evaluate(i=>i.decode())
   assert.equal(await p.locator('#courseTitle').innerText(),await cert.locator('.course').innerText())
   const file=await p.locator('.certificateView a[download]').getAttribute('download')
-  assert.equal(await p.locator('.certificateView a[target]').count(),file==='sql.jpg'?0:1)
+  assert.equal(await p.locator('.certificateView a[target]').count(),/^[0-9]+[.]png$/.test(file)?1:0)
+  if(await cert.locator('.issuer').innerText().then(s=>s.includes('PROD'))){
+   assert.equal(file,'prod.pdf')
+   const [download]=await Promise.all([p.waitForEvent('download'),p.click('.certificateView a[download]')])
+   assert(readFileSync(await download.path()).equals(readFileSync('public/certificates/prod.pdf')))
+  }
   await p.keyboard.press('Escape')
  }
  await p.click('.moreCerts')

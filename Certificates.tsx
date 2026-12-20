@@ -6,7 +6,9 @@ import './certificates.css'
 declare global { interface Window { certificates?:Record<string,string> } }
 
 export function Certificates({t}:{t:Translate}){
+ const source=(file:string)=>window.certificates?.[file]??'./certificates/'+file
  const items=[
+  ['prod',t('Призёр первого отборочного этапа','First qualifying round prizewinner'),t('Международная олимпиада PROD','PROD International Olympiad'),'2026'],
   ['2961410',t('Разработка мобильных приложений для Android','Android mobile app development'),t('ОмГТУ · Stepik','Omsk State Technical University · Stepik'),'2025'],
   ['3012483',t('Корутины и Flow в Kotlin','Coroutines and Flow in Kotlin'),'Stepik','2025'],
   ['sql','SQL Intermediate','SoloLearn','2024'],
@@ -16,7 +18,7 @@ export function Certificates({t}:{t:Translate}){
   ['3118998',t('Практический Тренажер по C#','C# practice exercises'),'Stepik','2026']
  ].map(([id,title,issuer,year])=>{
   const file=id+(id==='sql'?'.jpg':'.png')
-  return {id,title,issuer,year,file,src:window.certificates?.[file]??'./certificates/'+file,
+  return {id,title,issuer,year,src:source(file),download:id==='prod'?'prod.pdf':file,
     distinction:id==='2961410'||id==='3052733'}
  })
  const [expanded,expand]=useState(false)
@@ -44,8 +46,8 @@ export function Certificates({t}:{t:Translate}){
     <h3 id="courseTitle">{current.title}</h3>
     <img alt={current.title} src={current.src}/>
     <div className="buttons">
-     {current.id!=='sql'&&<a className="btn primary" target="_blank" rel="noreferrer" href={'https://stepik.org/cert/'+current.id}>{t('Проверить на Stepik','Verify on Stepik')}<ArrowUpRight size={17}/></a>}
-     <a className="btn" href={current.src} download={current.file}><Download size={17}/>{t('Скачать сертификат','Download certificate')}</a>
+     {/^\d+$/.test(current.id)&&<a className="btn primary" target="_blank" rel="noreferrer" href={'https://stepik.org/cert/'+current.id}>{t('Проверить на Stepik','Verify on Stepik')}<ArrowUpRight size={17}/></a>}
+     <a className="btn" href={source(current.download)} download={current.download}><Download size={17}/>{current.id==='prod'?t('Скачать диплом (PDF)','Download diploma (PDF)'):t('Скачать сертификат','Download certificate')}</a>
     </div>
    </div>
   </dialog>
